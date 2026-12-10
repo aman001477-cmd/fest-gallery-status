@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060c">
+  <title>FEST '26 Gallery — Live Status</title>
+  <meta name="description" content="Live server status and current gallery link for FEST '26.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23ff3d8b'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%2307060c'/%3E%3C/svg%3E">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      --bg: #07060c; --text: #f6f3ff; --muted: #a7a0bc; --muted2: #757089;
+      --pink: #ff3d8b; --violet: #8b5cf6; --cyan: #42e8ff; --lime: #d7ff6a;
+      --grad: linear-gradient(115deg, #ff3d8b, #b45cff 48%, #42e8ff);
+      --line: rgba(255,255,255,.1);
+      --display: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 28px 18px;
+      color: var(--text); font-family: var(--body); line-height: 1.6;
+      background:
+        radial-gradient(900px 600px at 85% -10%, rgba(139,92,246,.2), transparent 60%),
+        radial-gradient(760px 560px at -10% 20%, rgba(255,61,139,.13), transparent 60%),
+        radial-gradient(800px 500px at 50% 120%, rgba(66,232,255,.08), transparent 60%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: -30%; z-index: -1; pointer-events: none;
+      background: conic-gradient(from 90deg at 50% 50%, transparent, rgba(139,92,246,.09), transparent 30%, rgba(255,61,139,.07), transparent 60%, rgba(66,232,255,.06), transparent);
+      animation: orbit 26s linear infinite; filter: blur(30px);
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.72); opacity: .55; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .card {
+      width: min(760px, 100%); position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 5vw, 48px);
+      background:
+        radial-gradient(600px 280px at 100% 0%, rgba(139,92,246,.16), transparent 62%),
+        radial-gradient(540px 260px at 0% 100%, rgba(255,61,139,.08), transparent 62%),
+        rgba(14,12,23,.82);
+      box-shadow: 0 40px 120px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(26px); animation: rise .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .card::after {
+      content: 'LIVE'; position: absolute; right: 24px; bottom: -12px;
+      font-family: var(--display); font-size: clamp(80px, 16vw, 160px); font-weight: 700;
+      letter-spacing: -.08em; color: rgba(255,255,255,.028); pointer-events: none;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--grad); color: #13070f; font-size: 12px; box-shadow: 0 0 28px -6px rgba(255,61,139,.7); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-top: 34px; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted2); }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px rgba(255,61,139,.1), 0 0 16px var(--pink); animation: pulse 2.2s infinite; }
+    h1 { margin: 12px 0 0; font-family: var(--display); font-size: clamp(38px, 8vw, 76px); line-height: .93; letter-spacing: -.055em; }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sub { margin-top: 16px; max-width: 530px; color: var(--muted); font-size: 14px; }
+    .status-panel { margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.035); }
+    .status-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .status-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted2); position: relative; }
+    .status-dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid currentColor; opacity: .25; animation: pulse 2s infinite; }
+    .status-dot.online { background: var(--lime); color: var(--lime); box-shadow: 0 0 20px var(--lime); }
+    .status-dot.offline { background: var(--pink); color: var(--pink); box-shadow: 0 0 20px var(--pink); }
+    .status-dot.checking { background: var(--cyan); color: var(--cyan); box-shadow: 0 0 20px var(--cyan); }
+    .status-title { font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+    .status-meta { margin-left: auto; color: var(--muted2); font-size: 10.5px; white-space: nowrap; }
+    .status-msg { margin-top: 11px; color: var(--muted); font-size: 12.5px; }
+    .link-box { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .link-box code { flex: 1; min-width: 200px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(7,6,12,.55); color: var(--cyan); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; font-family: var(--display); font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; transition: .25s; }
+    .btn-primary { background: var(--grad); color: #13070f; box-shadow: 0 12px 34px -14px rgba(255,61,139,.7); }
+    .btn-glass { background: rgba(255,255,255,.06); border-color: var(--line); color: var(--text); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn[disabled] { opacity: .4; pointer-events: none; }
+    .facts { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .fact { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); }
+    .fact b { display: block; font-family: var(--display); font-size: 13px; }
+    .fact span { display: block; margin-top: 3px; color: var(--muted2); font-size: 10.5px; }
+    .foot { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted2); font-size: 10.5px; }
+    .foot .credit { flex: 1; min-width: 240px; }
+    .foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .foot a:hover { color: var(--text); }
+    .note { margin-top: 14px; padding: 12px 14px; border-left: 2px solid rgba(215,255,106,.45); background: rgba(215,255,106,.035); color: var(--muted); font-size: 11.5px; border-radius: 0 10px 10px 0; }
+    @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .status-meta { margin-left: 0; width: 100%; } .card { border-radius: 22px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="brand-mark">✦</span> FEST '26 · Vision Labs</div>
+    <div class="eyebrow"><i></i> Live server status</div>
+    <h1>Gallery <span class="grad">status.</span></h1>
+    <p class="sub">Ye page hamesha available rahega — chahe gallery server off ho. Neeche latest link aur server ka live status dikhega.</p>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="status-line">
+        <span class="status-dot checking" id="statusDot"></span>
+        <span class="status-title" id="statusTitle">Checking server…</span>
+        <span class="status-meta" id="statusMeta">—</span>
+      </div>
+      <p class="status-msg" id="statusMsg">Live health check chal raha hai.</p>
+      <div class="link-box">
+        <code id="galleryLink">Link check ho raha hai…</code>
+        <button class="btn btn-glass" type="button" id="copyBtn">Copy</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" id="openBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Open gallery</a>
+        <button class="btn btn-glass" type="button" id="refreshBtn">Check again</button>
+      </div>
+      <div class="note" id="offlineNote" hidden>Server abhi off hai. Ye page independent hosting par hai, isliye khulta hai. Server restart hote hi naya live link yahan automatically update ho jayega — page ko thodi der baad refresh karna.</div>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><b>Auto recovery</b><span>Node + tunnel watchdog</span></div>
+      <div class="fact"><b>Fixed link</b><span>Yahi status page hamesha</span></div>
+      <div class="fact"><b>Contact</b><span id="contactFact">nrh8441@gmail.com</span></div>
+    </div>
+
+    <div class="foot">
+      <span class="credit">Made by Aman (ECE 1st year) · Vision Labs · Hostel Room No: GR-04</span>
+      <a href="mailto:nrh8441@gmail.com">Email</a>
+      <a href="https://wa.me/919525761477" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </main>
+
+  <script>
+    const dot = document.getElementById('statusDot');
+    const title = document.getElementById('statusTitle');
+    const meta = document.getElementById('statusMeta');
+    const msg = document.getElementById('statusMsg');
+    const linkEl = document.getElementById('galleryLink');
+    const openBtn = document.getElementById('openBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const offlineNote = document.getElementById('offlineNote');
+    let currentUrl = '';
+    let busy = false;
+
+    const timeFmt = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+    });
+
+    function setState(state, heading, detail) {
+      dot.className = `status-dot ${state}`;
+      title.textContent = heading;
+      msg.textContent = detail;
+      offlineNote.hidden = state !== 'offline';
+      openBtn.setAttribute('aria-disabled', state === 'online' ? 'false' : 'true');
+      openBtn.classList.toggle('disabled', state !== 'online');
+      openBtn.style.pointerEvents = state === 'online' ? '' : 'none';
+      openBtn.style.opacity = state === 'online' ? '' : '.42';
+    }
+
+    async function readStatus() {
+      const res = await fetch(`./status.json?ts=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      return res.json();
+    }
+
+    async function checkHealth(url) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+      try {
+        const res = await fetch(`${url}/api/health?ts=${Date.now()}`, {
+          cache: 'no-store',
+          mode: 'cors',
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`health ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function refresh() {
+      if (busy) return;
+      busy = true;
+      refreshBtn.disabled = true;
+      setState('checking', 'Checking server…', 'Status page se live health check chal raha hai.');
+      try {
+        const status = await readStatus();
+        currentUrl = String(status.url || '').trim();
+        if (!/^https:\/\/[a-z0-9.-]+$/i.test(currentUrl)) {
+          setState('offline', 'Server abhi off hai', 'Naya tunnel link abhi publish nahi hua. Watchdog restart hote hi update karega.');
+          linkEl.textContent = 'Link available nahi hai';
+          openBtn.href = '#';
+          meta.textContent = status.updatedAt ? `last update ${timeFmt.format(new Date(status.updatedAt))}` : '—';
+          return;
+        }
+        linkEl.textContent = currentUrl;
+        openBtn.href = currentUrl;
+        openBtn.target = '_blank';
+        meta.textContent = status.updatedAt ? `last update ${timeFmt.format(new Date(status.updatedAt))}` : '—';
+        try {
+          const health = await checkHealth(currentUrl);
+          setState('online', 'Server online hai', `Gallery live hai. Health check ${timeFmt.format(new Date(health.time || Date.now()))} par pass hua.`);
+        } catch {
+          setState('offline', 'Server abhi off hai', 'Gallery server reachable nahi hai. Restart hote hi naya link isi page par aa jayega.');
+        }
+      } catch (err) {
+        setState('offline', 'Status load nahi hua', 'Status page ki file reachable nahi hai. Internet check karke phir refresh karo.');
+        linkEl.textContent = '—';
+      } finally {
+        busy = false;
+        refreshBtn.disabled = false;
+      }
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      if (!currentUrl) return;
+      try { await navigator.clipboard.writeText(currentUrl); copyBtn.textContent = 'Copied ✓'; setTimeout(() => copyBtn.textContent = 'Copy', 1600); } catch { copyBtn.textContent = 'Copy failed'; }
+    });
+    refreshBtn.addEventListener('click', refresh);
+    openBtn.addEventListener('click', (e) => { if (!currentUrl) e.preventDefault(); });
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 20000);
+  </script>
+</body>
+</html>
