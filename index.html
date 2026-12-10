@@ -157,9 +157,24 @@
     }
 
     async function readStatus() {
-      const res = await fetch(`./status.json?ts=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`status ${res.status}`);
-      return res.json();
+      // The Pages CDN can keep an older status.json for a few minutes. Read
+      // both Pages and raw.githubusercontent.com and use the newest copy.
+      const urls = [
+        `./status.json?ts=${Date.now()}`,
+        `https://raw.githubusercontent.com/aman001477-cmd/fest-gallery-status/main/status.json?ts=${Date.now()}`,
+      ];
+      const results = await Promise.allSettled(urls.map(async (url) => {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        return await res.json();
+      }));
+      const rows = results
+        .filter((entry) => entry.status === 'fulfilled')
+        .map((entry) => entry.value)
+        .filter((row) => row && typeof row === 'object');
+      if (!rows.length) throw new Error('status unavailable');
+      rows.sort((a, b) => new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime());
+      return rows[0];
     }
 
     async function checkHealth(url) {
