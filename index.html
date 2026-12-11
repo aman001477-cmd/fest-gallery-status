@@ -52,7 +52,9 @@
       letter-spacing: -.08em; color: rgba(255,255,255,.028); pointer-events: none;
     }
     .brand { display: flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
-    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--grad); color: #13070f; font-size: 12px; box-shadow: 0 0 28px -6px rgba(255,61,139,.7); }
+    .brand img { width: 34px; height: 34px; display: block; filter: drop-shadow(0 0 12px rgba(255,200,91,.22)); }
+    .server-note { margin-top: 16px; padding: 13px 15px; border: 1px solid rgba(255,221,140,.16); border-radius: 14px; background: rgba(255,221,140,.035); color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+    .server-note b { color: var(--text); }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-top: 34px; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted2); }
     .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px rgba(255,61,139,.1), 0 0 16px var(--pink); animation: pulse 2.2s infinite; }
     h1 { margin: 12px 0 0; font-family: var(--display); font-size: clamp(38px, 8vw, 76px); line-height: .93; letter-spacing: -.055em; }
@@ -73,7 +75,7 @@
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; font-family: var(--display); font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer; transition: .25s; }
     .btn-primary { background: var(--grad); color: #13070f; box-shadow: 0 12px 34px -14px rgba(255,61,139,.7); }
-    .btn-glass { background: rgba(255,255,255,.06); border-color: var(--line); color: var(--text); }
+    .btn-glass { background: rgba(255,255,255,.08); border-color: var(--line); color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
     .btn:hover { transform: translateY(-2px); }
     .btn[disabled] { opacity: .4; pointer-events: none; }
     .facts { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -91,10 +93,11 @@
 </head>
 <body>
   <main class="card">
-    <div class="brand"><span class="brand-mark">✦</span> FEST '26 · Vision Labs</div>
+    <div class="brand"><img src="vision-labs-logo.svg" alt="Vision Labs logo" width="34" height="34"> FEST '26 · Vision Labs</div>
     <div class="eyebrow"><i></i> Live server status</div>
     <h1>Gallery <span class="grad">status.</span></h1>
     <p class="sub">Ye page hamesha available rahega — chahe gallery server off ho. Neeche latest link aur server ka live status dikhega.</p>
+    <div class="server-note"><b>Server local hai.</b> Gallery Aman ke hostel room <b>GR-04</b> ke PC se chalti hai, isliye ye 24×7 online nahi reh sakti. Offline dikhe to time to time yahan check karo — restart hote hi naya tunnel link automatically publish ho jata hai. Koi doubt ho to WhatsApp <a href="https://wa.me/919525761477" target="_blank" rel="noopener">9525761477</a>.</div>
 
     <section class="status-panel" aria-live="polite">
       <div class="status-line">
